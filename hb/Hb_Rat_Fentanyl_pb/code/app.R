@@ -140,6 +140,47 @@ assignInNamespace(
     ns = "iSEE"
 )
 
+
+# ============================================================
+# 3. Customize panel titles
+# ============================================================
+
+panel_titles <- c(
+    FeatureAssayPlot1 = "Gene Expression by Substance within Clusters",
+    FeatureAssayPlot2 = "Gene Expression across Clusters",
+    FeatureAssayPlot3 = "Gene Expression across Substance Groups",
+    ComplexHeatmapPlot1 = "Marker Gene Expression across Clusters"
+)
+
+original_getFullName <- iSEE:::.getFullName
+
+modified_getFullName <- function(x) {
+    panel_id <- iSEE:::.getEncodedName(x)
+
+    if (panel_id %in% names(panel_titles)) {
+        return(unname(panel_titles[panel_id]))
+    }
+
+    original_getFullName(x)
+}
+
+environment(modified_getFullName) <- new.env(
+    parent = asNamespace("iSEE")
+)
+
+environment(modified_getFullName)$panel_titles <-
+    panel_titles
+
+environment(modified_getFullName)$original_getFullName <-
+    original_getFullName
+
+assignInNamespace(
+    ".getFullName",
+    modified_getFullName,
+    ns = "iSEE"
+)
+
+
 ###############
 ### run app
 ##############
