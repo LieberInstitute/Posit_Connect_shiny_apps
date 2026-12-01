@@ -136,7 +136,7 @@ initial[["FeatureAssayPlot2"]] <- new(
     ShapeBy = "Column data",
     ShapeByColumnData = "Substance",
     SizeBy = "Column data",
-    SizeByColumnData = "Mito_ratio",
+    SizeByColumnData = "MitoRatio",
     ColorByDefaultColor = "#000000",
     ColorByFeatureName = "Cryab",
     ColorByFeatureSource = "---",
