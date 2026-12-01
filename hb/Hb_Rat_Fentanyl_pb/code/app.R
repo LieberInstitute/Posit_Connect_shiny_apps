@@ -2,72 +2,27 @@ library("SpatialExperiment")
 library("iSEE")
 library("shiny")
 library("scuttle")
+library("here")
 
 ## Load the pseudobulked object sce_pseudo
 # sce_pseudo <- readRDS("pseudobulk_cluster_atlas.rds")
 
-posit_connect_file <- "/r_data/lcollado/Posit_Connect_shiny_apps/hb/Hb_Rat_Fentanyl_pb/pseudobulk_cluster_atlas.rds"
+posit_connect_file <- "/r_data/lcollado/Posit_Connect_shiny_apps/hb/Hb_Rat_Fentanyl_pb/sce_pseudobulk_iSEE.rds"
 ## Load the pseudobulked object sce_pseudo
 if (file.exists(posit_connect_file)) {
     ## Location for the https://conn1.libd.org/ server
     sce_pseudo <- readRDS(posit_connect_file)
 } else {
-    sce_pseudo <- readRDS(here::here("hb", "Hb_Rat_Fentanyl_pb", "processed-data", "pseudobulk_cluster_atlas.rds"))
+    sce_pseudo <- readRDS(here::here("hb", "Hb_Rat_Fentanyl_pb", "processed-data", "sce_pseudobulk_iSEE.rds"))
 }
 
-## Make unique gene names ## these are ensemble ids
+# Make unique gene names ## these are ensemble ids
 # rownames(sce_pseudo) <-
 #     scuttle::uniquifyFeatureNames(rowData(sce_pseudo)$gene_id, rowData(sce_pseudo)$gene_name)
 rownames(sce_pseudo) <- rowData(sce_pseudo)$gene_name
 anyDuplicated(rowData(sce_pseudo)$gene_name)
 ## Don't run this on app.R since we don't want to run this every single time
 # lobstr::obj_size(sce_pseudo)
-
-cluster_cols <- c(
-  "Excit.Thal" = "#6B3FA0",
-  "Inhib.Thal" = "#A99BC9",
-  "LHb_A"      = "#F08A24",
-  "LHb_B"      = "#C2410C",
-  "LHb_C"      = "#F7C16B",
-  "LHb_D"      = "#DB6B3F",
-  "MHb_A"      = "#1F5FA8",
-  "MHb_B"      = "#6FB7E9",
-  "Astrocyte"  = "#CBD87A",
-  "Epen.1"     = "#7ec78e",
-  "Epen.2"     = "#1D7F4C",
-  "Mural.Endo.Micro" = "#8FA82A",
-  "Oligo"      = "#B3243B",
-  "OPC"        = "#C93C8E"
-)
-
-sce_pseudo$cluster_atlas <- as.character(sce_pseudo$cluster_atlas)
-sce_pseudo$cluster_atlas <- factor(
-    sce_pseudo$cluster_atlas,
-    levels = c(
-        "Astrocyte",
-        "Epen.1",
-        "Epen.2",
-        "Mural.Endothelial.Microglia",
-        "Oligo",
-        "OPC",
-        "MHb_A",
-        "MHb_B",
-        "LHb_A",
-        "LHb_C",
-        "LHb_B",
-        "LHb_D",
-        "Excit.Thal"
-    )
-)
-sce_pseudo$cluster_atlas <- sub(
-    "Mural.Endothelial.Microglia",
-    "Mural.Endo.Micro",
-    sce_pseudo$cluster_atlas,
-    fixed = TRUE
-)
-
-sce_pseudo$cluster_cols <- cluster_cols[sce_pseudo$cluster_atlas]
-#table(sce_pseudo$cluster_atlas, sce_pseudo$cluster_cols) ##cannot map colors to OPC
 
 
 #source("initial.R", echo = TRUE, max.deparse.length = 500)
