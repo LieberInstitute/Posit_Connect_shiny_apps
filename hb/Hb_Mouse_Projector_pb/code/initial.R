@@ -2,10 +2,10 @@ initial <- list()
 
 
 ################################################################################
-# Settings for Feature assay plot 3
+# Settings for Feature assay plot 1
 ################################################################################
 
-initial[["FeatureAssayPlot3"]] <- new(
+initial[["FeatureAssayPlot1"]] <- new(
     "FeatureAssayPlot",
     Assay = "logcounts",
     XAxis = "Column data",
@@ -60,7 +60,7 @@ initial[["FeatureAssayPlot3"]] <- new(
         list(c(2L, 10L, 0L)),
         class = c("package_version", "numeric_version")
     )),
-    PanelId = c(FeatureAssayPlot = 3L),
+    PanelId = c(FeatureAssayPlot = 1L),
     PanelHeight = 600L,
     PanelWidth = 8L,
     SelectionBoxOpen = FALSE,
@@ -111,10 +111,10 @@ initial[["RowDataTable1"]] <- new(
 
 
 ################################################################################
-# Settings for Feature assay plot 4
+# Settings for Feature assay plot 2
 ################################################################################
 
-initial[["FeatureAssayPlot4"]] <- new(
+initial[["FeatureAssayPlot2"]] <- new(
     "FeatureAssayPlot",
     Assay = "logcounts",
     XAxis = "Column data",
@@ -169,7 +169,7 @@ initial[["FeatureAssayPlot4"]] <- new(
         list(c(2L, 10L, 0L)),
         class = c("package_version", "numeric_version")
     )),
-    PanelId = c(FeatureAssayPlot = 4L),
+    PanelId = c(FeatureAssayPlot = 2L),
     PanelHeight = 600L,
     PanelWidth = 6L,
     SelectionBoxOpen = FALSE,
@@ -184,10 +184,10 @@ initial[["FeatureAssayPlot4"]] <- new(
 )
 
 ################################################################################
-# Settings for Feature assay plot 1
+# Settings for Feature assay plot 3
 ################################################################################
 
-initial[["FeatureAssayPlot1"]] <- new(
+initial[["FeatureAssayPlot3"]] <- new(
     "FeatureAssayPlot",
     Assay = "logcounts",
     XAxis = "Column data",
@@ -242,7 +242,7 @@ initial[["FeatureAssayPlot1"]] <- new(
         list(c(2L, 10L, 0L)),
         class = c("package_version", "numeric_version")
     )),
-    PanelId = c(FeatureAssayPlot = 1L),
+    PanelId = c(FeatureAssayPlot = 3L),
     PanelHeight = 600L,
     PanelWidth = 6L,
     SelectionBoxOpen = FALSE,
