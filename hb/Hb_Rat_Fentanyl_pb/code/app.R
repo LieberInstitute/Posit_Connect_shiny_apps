@@ -25,7 +25,8 @@ anyDuplicated(rowData(sce_pseudo)$gene_name)
 ## Don't run this on app.R since we don't want to run this every single time
 # lobstr::obj_size(sce_pseudo)
 
-
+colData(sce_pseudo)$Substance <- factor(levels = c("Saline", "Fentanyl")
+)
 #source("initial.R", echo = TRUE, max.deparse.length = 500)
 source("https://github.com/LieberInstitute/Posit_Connect_shiny_apps/blob/devel/hb/Hb_Rat_Fentanyl_pb/code/initial.R?raw=TRUE", print.eval = TRUE)
 
@@ -149,7 +150,8 @@ panel_titles <- c(
     FeatureAssayPlot1 = "Gene Expression by Substance within Clusters",
     FeatureAssayPlot2 = "Gene Expression across Clusters",
     FeatureAssayPlot3 = "Gene Expression across Substance Groups",
-    ComplexHeatmapPlot1 = "Marker Gene Expression across Clusters"
+    ComplexHeatmapPlot1 = "Marker Gene Expression across Clusters",
+    RowDataTable1 = "Gene Search (Case-sensitive)"
 )
 
 original_getFullName <- iSEE:::.getFullName
