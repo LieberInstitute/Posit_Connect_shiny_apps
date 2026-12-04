@@ -1,0 +1,1 @@
+This app allows you to explore the 24 language-regions Illumina StrataMap samples. Spatial plots also include preliminary spatial domains at multiple Leiden resolutions, quality-control variables, and degradation times.
