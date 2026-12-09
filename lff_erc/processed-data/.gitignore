@@ -1,3 +1,4 @@
 *.rds
 *.Rdata
 sce_ERC_iSEE/
+*.qs2
