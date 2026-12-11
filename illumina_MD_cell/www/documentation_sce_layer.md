@@ -49,16 +49,13 @@ sig_genes <- spatialLIBD::sig_genes_extract_all(
 
 ## Common options
 
-* `Model results`: the statistical modeling results to use. We computed three different types of models:
-  1. `enrichment`: one cell type against all the the other cell types. Results in t-statistics.
-  2. `pairwise`: one cell type against another one. Results in t-statistics with two-sided p-values. These are empty, because they can't be meaningfully computed with one sample.
-  3. `anova`: changes among the cell types (adjusting for the mean expression) using the data from all cell types (`all`). Note that great changes between the white matter and grey matter will greatly influence these results. These are empty, because they can't be meaningfully computed with one sample.
+* `Model results`: `enrichment` compares one cell-type cluster with the other clusters. These results are descriptive within Br8667, not replicated inference. `pairwise` and `anova` estimates are unavailable for this single donor.
 
 ## Reduced dim
 
 In this panel you can visualize the cell-type-level data (`sce_pseudo`) across reduced dimensionality representations derived from the gene expression data from the cell-type-level pseudo-bulked data. Select which dimensionality reduction method to use with `Reduced Dimension` (PCA or UMAP). Then use `Color by` to choose which variable to color data by, which can be useful to identify groups of pseudo-bulked samples. The options are:
 
-* `banksy_lam0_2_res2`: Cell-typing results from Banksy at Leiden resolution 2
+* `cell_types_res0_4`: BANKSY cell-type clusters at Leiden resolution 0.4.
 * `sum_umi`: total number of reads present in a pseudobulked sample.
 * `sum_gene`: total number of genes with nonzero expression in a pseudobulked sample.
 * `expr_chrM`: sum of chrM counts in a pseudobulked sample.
@@ -117,4 +114,3 @@ Finally, you can change the `Maximum correlation` for visualization purposes on 
 spatialLIBD::layer_stat_cor()
 spatialLIBD::layer_stat_cor_plot()
 ```
-
